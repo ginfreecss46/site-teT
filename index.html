@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SASAKI</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+  }
+  
+  /* Texte SASAKI au centre */
+  .sasaki {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12vw;
+    font-weight: 900;
+    color: #00ff41;
+    text-shadow: 0 0 20px #00ff41, 0 0 40px #00ff41;
+    z-index: 10;
+    animation: glitch 2s infinite;
+  }
+  
+  @keyframes glitch {
+    0% { text-shadow: 2px 0 red, -2px 0 cyan; }
+    25% { text-shadow: -2px 0 red, 2px 0 cyan; }
+    50% { text-shadow: 2px 0 red, -2px 0 cyan; }
+    100% { text-shadow: 0 0 20px #00ff41, 0 0 40px #00ff41; }
+  }
+  
+  /* Emojis qui tombent */
+  .emoji {
+    position: absolute;
+    font-size: 24px;
+    color: #00ff41;
+    animation: fall linear infinite;
+    opacity: 0.8;
+  }
+  
+  @keyframes fall {
+    from { top: -50px; }
+    to { top: 110vh; }
+  }
+</style>
+</head>
+<body>
+  <div class="sasaki">SASAKI</div>
+  
+<script>
+  const emojis = ['💻','🔒','⚡','👨‍💻','📡','💾','🔍','⌨️','🖥️','🚀','<','>','{','}','#','*','0','1'];
+  
+  function createEmoji() {
+    const e = document.createElement('div');
+    e.className = 'emoji';
+    e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * 100 + 'vw';
+    e.style.animationDuration = Math.random() * 3 + 2 + 's';
+    document.body.appendChild(e);
+    
+    setTimeout(() => e.remove(), 5000);
+  }
+  
+  // Crée beaucoup d'emojis
+  setInterval(createEmoji, 50); // 20 emojis/sec. Mets 20 pour encore plus
+</script>
+</body>
+</html>
